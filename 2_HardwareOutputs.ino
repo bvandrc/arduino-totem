@@ -52,18 +52,19 @@ void setPixelColor(uint16_t index, CRGB color) {
   leds[index] = color;
 }
 
+// Clamps to [0, FastLED.size()] — the upper bound is inclusive so it also works for an exclusive range end
+int16_t clampToStrip(int16_t index) {
+  return constrain(index, 0, FastLED.size());
+}
+
 void fillStrip(int16_t first, uint16_t count, CRGB color) {
-  int16_t end = first + (int16_t)count;  // exclusive; clamp both ends so a partial stripe stays on the strip
-  if (first < 0) {
-    first = 0;
-  }
-  if (end > FastLED.size()) {
-    end = FastLED.size();
-  }
-  if (end <= first) {
+  // clamp both ends so a partial stripe stays on the strip
+  const int16_t start = clampToStrip(first);
+  const int16_t end = clampToStrip(first + (int16_t)count);
+  if (end <= start) {
     return;
   }
-  fill_solid(leds + (uint16_t)first, end - first, color);
+  fill_solid(leds + start, end - start, color);
 }
 
 void fillStrip(CRGB color) {
@@ -168,10 +169,6 @@ void setPixelColorSide(uint8_t side, uint8_t index, CRGB color) {
 }
 
 uint8_t edgeIndexToSideIndex(uint8_t index) {
-  if (index >= NUM_AROUND_EDGE) {
-    return;
-  }
-
   const uint8_t side_index = index + SIDE1_LEFT_START;
   return side_index;
 }
@@ -183,6 +180,10 @@ uint8_t edgeIndexToActualIndex(uint8_t side, uint8_t index) {
 }
 
 void setPixelColorEdge(uint8_t side, uint8_t index, CRGB color) {
+  if (index >= NUM_AROUND_EDGE) {
+    return;
+  }
+
   const uint8_t actual_index = edgeIndexToSideIndex(index);
   setPixelColorSide(side, actual_index, color);
 }
@@ -233,10 +234,6 @@ boolean quadrantIsLeftSide(uint8_t quadrant) {
 }
 
 uint8_t quadrantIndexToEdgeIndex(uint8_t quadrant, uint8_t index) {
-  if (index >= NUM_IN_QUADRANT) {
-    return;
-  }
-
   static const uint8_t Q_SIDE_LENGTH = NUM_HORIZONTAL_EDGE / 2;
 
   static const uint8_t Q_INDEX_BOTTOM_START = 0;
@@ -299,6 +296,10 @@ uint8_t quadrantIndexToActualIndex(uint8_t quadrant, uint8_t index) {
 }
 
 void setPixelColorQuadrant(uint8_t quadrant, uint8_t index, CRGB color) {
+  if (index >= NUM_IN_QUADRANT) {
+    return;
+  }
+
   const uint8_t side = quadrantToSide(quadrant);
   const uint8_t edge_index = quadrantIndexToEdgeIndex(quadrant, index);
   setPixelColorEdge(side, edge_index, color);
