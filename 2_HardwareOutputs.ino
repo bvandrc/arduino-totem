@@ -52,14 +52,19 @@ void setPixelColor(uint16_t index, CRGB color) {
   leds[index] = color;
 }
 
+// Clamps to [0, FastLED.size()] — the upper bound is inclusive so it also works for an exclusive range end
+int16_t clampToStrip(int16_t index) {
+  return constrain(index, 0, FastLED.size());
+}
+
 void fillStrip(int16_t first, uint16_t count, CRGB color) {
-  if (first >= FastLED.size()) {
+  // clamp both ends so a partial stripe stays on the strip
+  const int16_t start = clampToStrip(first);
+  const int16_t end = clampToStrip(first + (int16_t)count);
+  if (end <= start) {
     return;
-  } else if (first < 0) {
-    fill_solid(leds, count + first, color);
-  } else {
-    fill_solid(leds + (uint16_t)first, count, color);
   }
+  fill_solid(leds + start, end - start, color);
 }
 
 void fillStrip(CRGB color) {

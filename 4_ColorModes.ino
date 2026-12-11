@@ -276,7 +276,7 @@ void rainbowFade() {
 }
 
 void theaterChasePaint(CRGB color1, CRGB color2, uint8_t width, uint8_t stagger, bool clockwise) {
-  for (uint8_t i = 0; i < FastLED.size() + ((2 * stagger) + 1); i += (width * 2)) {
+  for (uint8_t i = 0; i < FastLED.size() + (width * 2) + stagger; i += (width * 2)) {
     const int16_t start_of_stripe = i + ((clockwise ? 1 : -1) * stagger) - (width * 2);
     fillStrip(start_of_stripe, width, color1);
     fillStrip(start_of_stripe + width, width, color2);
