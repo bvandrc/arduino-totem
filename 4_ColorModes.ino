@@ -276,7 +276,7 @@ void rainbowFade() {
 }
 
 void theaterChasePaint(CRGB color1, CRGB color2, uint8_t width, uint8_t stagger, bool clockwise) {
-  for (uint8_t i = 0; i < FastLED.size() + ((2 * stagger) + 1); i += (width * 2)) {
+  for (uint8_t i = 0; i < FastLED.size() + (width * 2) + stagger; i += (width * 2)) {
     const int16_t start_of_stripe = i + ((clockwise ? 1 : -1) * stagger) - (width * 2);
     fillStrip(start_of_stripe, width, color1);
     fillStrip(start_of_stripe + width, width, color2);
@@ -340,7 +340,7 @@ void bullet(CRGB* bullet_colors, uint8_t len_bullet, uint16_t num_move_each_fram
 
   for (int16_t bullet_start = 0 - len_bullet; bullet_start < NUM_IN_QUADRANT; bullet_start += num_move_each_frame) {
     for (uint8_t bullet_index = 0; bullet_index < len_bullet; bullet_index++) {
-      uint8_t quadrant_index = bullet_start + bullet_index;
+      const int16_t quadrant_index = bullet_start + bullet_index;
       if (quadrant_index >= 0 && quadrant_index < NUM_IN_QUADRANT) {
         for (uint8_t quadrant = 1; quadrant <= NUM_QUADRANTS; quadrant++) {
           uint8_t actual_index = quadrantIndexToActualIndex(quadrant, quadrant_index);
@@ -357,7 +357,7 @@ void bullet(CRGB* bullet_colors, uint8_t len_bullet, uint16_t num_move_each_fram
     showStrip();
 
     for (uint8_t bullet_index = 0; bullet_index < len_bullet; bullet_index++) {
-      uint8_t quadrant_index = bullet_start + bullet_index;
+      const int16_t quadrant_index = bullet_start + bullet_index;
       if (quadrant_index >= 0 && quadrant_index < NUM_IN_QUADRANT) {
         for (uint8_t quadrant = 1; quadrant <= NUM_QUADRANTS; quadrant++) {
           OldLedInfo this_old_led_info = old_led_info[quadrant - 1][bullet_index];
