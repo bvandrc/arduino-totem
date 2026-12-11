@@ -340,7 +340,8 @@ void bullet(CRGB* bullet_colors, uint8_t len_bullet, uint16_t num_move_each_fram
 
   for (int16_t bullet_start = 0 - len_bullet; bullet_start < NUM_IN_QUADRANT; bullet_start += num_move_each_frame) {
     for (uint8_t bullet_index = 0; bullet_index < len_bullet; bullet_index++) {
-      const int16_t quadrant_index = bullet_start + bullet_index;
+      // signed, since it is negative while the bullet slides in; int8_t fits bullets up to 91 pixels long
+      const int8_t quadrant_index = bullet_start + bullet_index;
       if (quadrant_index >= 0 && quadrant_index < NUM_IN_QUADRANT) {
         for (uint8_t quadrant = 1; quadrant <= NUM_QUADRANTS; quadrant++) {
           uint8_t actual_index = quadrantIndexToActualIndex(quadrant, quadrant_index);
@@ -357,7 +358,7 @@ void bullet(CRGB* bullet_colors, uint8_t len_bullet, uint16_t num_move_each_fram
     showStrip();
 
     for (uint8_t bullet_index = 0; bullet_index < len_bullet; bullet_index++) {
-      const int16_t quadrant_index = bullet_start + bullet_index;
+      const int8_t quadrant_index = bullet_start + bullet_index;
       if (quadrant_index >= 0 && quadrant_index < NUM_IN_QUADRANT) {
         for (uint8_t quadrant = 1; quadrant <= NUM_QUADRANTS; quadrant++) {
           OldLedInfo this_old_led_info = old_led_info[quadrant - 1][bullet_index];
