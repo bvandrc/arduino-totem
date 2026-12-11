@@ -353,7 +353,7 @@ void bullet(CRGB* bullet_colors, uint8_t len_bullet, uint16_t num_move_each_fram
       }
     }
 
-    FastLED.show();
+    showStrip();
 
     for (uint8_t bullet_index = 0; bullet_index < len_bullet; bullet_index++) {
       uint8_t quadrant_index = bullet_start + bullet_index;
