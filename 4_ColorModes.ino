@@ -289,7 +289,7 @@ void theaterChaseCycle() {
   static const uint32_t COLOR_CHANGE_TIME_MILLIS = 10000;
   static const uint8_t MAX_STAGGER = WIDTH * 2;
   static const uint8_t LEN_COLORS = 2;
-  // getNewColors avoids hues already in the array, so it must start from known values, not stack garbage
+  // start from black, which getNewColors treats as empty slots, not from stack garbage it would read as hues
   CRGB colors[LEN_COLORS] = {CRGB::Black, CRGB::Black};
   getNewColors(colors, LEN_COLORS);
 
