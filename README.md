@@ -90,7 +90,7 @@ Hold the rage button; the effect runs until you let go.
 
 ### Tap
 
-If the accelerometer is enabled, a single tap fires `tapFlash()`: the totem fills with one random color while a 15-pixel "bullet" of a second color runs around all four quadrants at once.
+If the accelerometer is enabled, a single tap fires `tapFlash()`: the totem fills with one random color while a 15-pixel "bullet" of a second color runs around all four quadrants at once. If the accelerometer doesn't respond when it's set up, tap detection turns itself off — a missing sensor would otherwise read as a tap on every poll.
 
 ## Debug and boot diagnostics
 
@@ -102,7 +102,7 @@ If the accelerometer is enabled, a single tap fires `tapFlash()`: the totem fill
 | Top | 3 | Dim solid green — spot dead pixels and bad wiring |
 | Bottom | 2 | Boot with tap detection disabled |
 
-**At runtime** — hold the rage button while flipping the top dial back and forth between positions 1 and 6. Five alternating presses opens debug mode: solid blue for 5s, then it acts on the bottom dial (position 2 toggles tap detection; green flash = now on, red = now off). The other positions are empty slots waiting for something to toggle.
+**At runtime** — hold the rage button while flipping the top dial back and forth between positions 1 and 6. Five alternating presses opens debug mode: solid blue for 5s, then it acts on the bottom dial (position 2 toggles tap detection; green flash = now on, red = now off, which is also what you get if the accelerometer doesn't respond — the sensor is only set up once per boot, so power-cycle to retry). The other positions are empty slots waiting for something to toggle.
 
 ## Flashing it
 
