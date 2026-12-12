@@ -11,10 +11,14 @@ class MyMotionSensor : public Adafruit_LIS3DH {
  public:
   MyMotionSensor();
 
-  void init();
+  bool init();
   bool checkTapped();
 
   bool tap_enabled;
+
+ private:
+  bool begin_called;
+  bool started;
 };
 
 extern MyMotionSensor motionSensor;
