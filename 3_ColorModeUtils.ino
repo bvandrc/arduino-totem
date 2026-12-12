@@ -61,6 +61,10 @@ bool isAlreadyInArray(CRGB color, CRGB *colors, uint8_t len_colors) {
   const uint8_t prev_hue = rgb2hsv_approximate(color).hue;
 
   for (uint8_t i = 0; i < len_colors; i++) {
+    // black isn't in the palette, so it marks an empty slot; its approximate hue is 0, which would rule out red
+    if (!colors[i]) {
+      continue;
+    }
     if (hueIsInRange(rgb2hsv_approximate(colors[i]).hue, prev_hue, 50)) {
       return true;
     }
