@@ -164,6 +164,11 @@ uint8_t sideIndexToActualIndex(uint8_t side, uint8_t index) {
 }
 
 void setPixelColorSide(uint8_t side, uint8_t index, CRGB color) {
+  // past the bottom edge, sideIndexToActualIndex matches no section and returns an unset index for side 2
+  if (index > SIDE1_BOTTOM_END) {
+    return;
+  }
+
   const uint8_t actual_index = sideIndexToActualIndex(side, index);
   setPixelColor(actual_index, color);
 }
