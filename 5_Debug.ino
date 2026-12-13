@@ -23,7 +23,8 @@ void debugMode() {
     case 2:
       motionSensor.tap_enabled = !motionSensor.tap_enabled;
       if (motionSensor.tap_enabled) {
-        motionSensor.init();  // setup() skips init when booted with tap disabled, so the sensor may not be set up yet
+        // setup() skips init when booted with tap disabled, and tap stays off if the sensor doesn't respond
+        motionSensor.tap_enabled = motionSensor.init();
       }
       indicateSettingChange(motionSensor.tap_enabled);
       break;

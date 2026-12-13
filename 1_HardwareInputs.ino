@@ -24,15 +24,31 @@ uint16_t speed = 10;
 
 MyMotionSensor::MyMotionSensor() : Adafruit_LIS3DH() {
   tap_enabled = true;
+  begin_called = false;
+  started = false;
 }
 
-void MyMotionSensor::init() {
-  begin(0x18);
+// Sets the sensor up on the first call and returns whether it responded.
+//
+// Later calls return that first result without retrying, so a sensor that failed to start stays off until the next
+// boot.
+bool MyMotionSensor::init() {
+  // Adafruit_LIS3DH::begin() allocates a new I2C device on every call without freeing the old one, so call it once
+  if (begin_called) {
+    return started;
+  }
+  begin_called = true;
+  started = begin(0x18);
+  if (!started) {
+    return false;
+  }
+
   setRange(LIS3DH_RANGE_4_G);  // 2, 4, 8 or 16 G
   // TODO: investigate settings - https://learn.adafruit.com/adafruit-lis3dh-triple-axis-accelerometer-breakout?view=all
   // TODO: double click?
   setClick(1, 80);
   delay(100);
+  return true;
 }
 
 bool MyMotionSensor::checkTapped() {

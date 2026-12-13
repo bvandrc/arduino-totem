@@ -45,7 +45,8 @@ void setup() {
   }
 
   if (motionSensor.tap_enabled) {
-    motionSensor.init();
+    // a missing sensor reads back 0xFF, which looks like a tap on every poll, so leave tap off if it doesn't respond
+    motionSensor.tap_enabled = motionSensor.init();
   }
 }
 
